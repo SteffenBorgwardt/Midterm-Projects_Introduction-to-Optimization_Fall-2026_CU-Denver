@@ -1,0 +1,37 @@
+data;
+
+set FOOD := old new; #The two types of food
+
+set STAGE := p1 p2 p3 p4; #Transition Phases
+
+param daily_food := 4; #The total daily cups of food required
+
+param rate:   #Food percentage constraints
+            p1       p2     p3    p4:=
+old         0.75     0.50   0.25   0
+new         0.25     0.50   0.75   1;
+
+
+param avail :=  #The amount (in cups) available of each food
+old 35
+new 140;
+
+param min_days := #Constraint to ensure reasonable transition timeline
+p1 3
+p2 3
+p3 3
+p4 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+

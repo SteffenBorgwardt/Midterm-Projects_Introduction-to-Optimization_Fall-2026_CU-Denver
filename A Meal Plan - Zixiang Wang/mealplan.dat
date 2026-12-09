@@ -1,0 +1,37 @@
+data;
+
+set PERIODS := Weekday Weekend;
+set MODES := Home Outside School;
+
+/*
+Per-meal estimates:
+satisfaction points, dollars, minutes, and effort points.
+*/
+param:
+             satisfaction   cost   meal_time   effort :=
+    Home         15           5        50         4
+    Outside      20          20        60         1
+    School        8          12        30         1
+;
+
+/* Total required meals and fixed cafeteria lunches. */
+param:
+             required_meals   fixed_school_meals :=
+    Weekday       10                  4
+    Weekend        4                  0
+;
+
+/* Full-week budget, including fixed lunches. */
+param budget := 150;
+
+/* Total resources available in each period. */
+param:
+             available_time   available_effort :=
+    Weekday       400                 25
+    Weekend       220                 16
+;
+
+/* Weekly limit on outside meals, excluding the cafeteria. */
+param max_outside_meals := 3;
+
+end;

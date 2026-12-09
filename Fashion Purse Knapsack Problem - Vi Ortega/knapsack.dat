@@ -1,0 +1,16 @@
+set OBJECTS := wallet makeup phone switch 3ds laptop celebi crochet;
+set DEVICES := switch 3ds laptop;
+
+param max_weight := 4;
+param max_count := 5;
+param max_cost := 500;
+
+param:	weight	count	cost	joy :=
+wallet	0.5		1		200		5
+makeup	0.3		1		50		6
+phone	0.5		1		200		7	
+switch	1.2		1		100		9
+3ds		0.5		1		100		9
+laptop	2.7		1		300		7
+celebi	0.3		1		30		10
+crochet	0.2		1		10		6;

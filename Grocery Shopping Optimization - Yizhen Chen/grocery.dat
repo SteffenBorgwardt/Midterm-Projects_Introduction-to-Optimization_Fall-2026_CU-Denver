@@ -1,0 +1,35 @@
+
+# MATH 3301 - Midterm 2
+# Weekly Grocery Shopping Data
+#
+# Prices and nutritional scores are assumed
+# values for this classroom optimization model.
+
+set FOODS :=
+    Apples
+    Bananas
+    Carrots
+    Spinach;
+
+# Price ($/lb) and nutritional score per lb
+param: price nutrition :=
+    Apples     4    2
+    Bananas    2    3
+    Carrots    3    3
+    Spinach    5    5
+;
+
+# Weekly budget ($)
+param budget := 30;
+
+# Maximum carrying weight (lb)
+param carry_limit := 8;
+
+# Maximum vegetable storage (lb)
+param vegetable_limit := 4;
+
+# Minimum fruit purchase (lb)
+param min_fruit := 2;
+
+# Maximum spinach purchase (lb)
+param spinach_limit := 2;

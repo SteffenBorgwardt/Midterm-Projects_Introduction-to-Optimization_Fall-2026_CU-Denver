@@ -1,0 +1,23 @@
+
+reset;
+
+# Load model and data
+model grocery.mod;
+data grocery.dat;
+
+# Select solver and solve
+option solver highs;
+solve;
+
+# Display optimal solution
+display x;
+display TotalNutrition;
+
+# Display total spending
+display sum {i in FOODS} price[i] * x[i];
+
+# Display total carrying weight
+display sum {i in FOODS} x[i];
+
+# Display total vegetable weight
+display x["Carrots"] + x["Spinach"];

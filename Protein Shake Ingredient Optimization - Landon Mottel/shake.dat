@@ -1,0 +1,35 @@
+set Ingredients :=  # Initializes all of our ingredients
+    Milk
+    Banana
+    Berries
+    Powder
+;
+
+# Nutritional values and costs per 100 grams
+
+param:  # Gives all our nutrition and cost info with minimum requirement by ingredient
+    Protein Fiber Sugar Cost MinAmount :=
+
+Milk       3.4   0.0   5.0   0.15   100
+Banana     1.1   2.6  12.2   0.25    50
+Berries    1.0   5.0   5.0   0.80    40
+Powder    80.0   2.0   3.0   2.50    20
+;
+
+# Nutritional requirements
+# What would be lowest or highest values for protein, fiber, sugar and weight
+param MinProtein := 30;
+param MinFiber   := 8;
+param MaxSugar   := 25;
+param MaxWeight  := 450;
+
+
+# What to run in console
+#reset;
+#model shake.mod;
+#data shake.dat;
+#option solver highs;
+#solve;
+
+#display TotalCost;
+#display Amount;

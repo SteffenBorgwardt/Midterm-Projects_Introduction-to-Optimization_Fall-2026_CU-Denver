@@ -1,0 +1,11 @@
+data;
+
+param shorter_traffic := 3;
+param longer_traffic := 1.5;
+
+param shorter_route := 20;
+param longer_route := 25;
+
+param traffic_start := 15;
+
+param shorter_wait := 3;

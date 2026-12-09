@@ -1,0 +1,49 @@
+# Profit-Maximizing Sushi Production at a Food Festival
+# Section: MATH 3301 001
+# Name: Mingzhe Li
+#
+# One box contains eight sushi pieces. Prices and costs are dollars per box.
+# Recipe entries are grams per box; inventories are total available grams.
+# rice means cooked rice; vegetables means a fixed-proportion prepared mix.
+# crab means imitation crab sticks, both as a filling and as a sushi type.
+
+# Five production choices and six resources with limited inventories.
+set PROD := shrimp tuna crab vegan chicken;
+set ING := rice vegetables shrimp tuna crab chicken;
+
+# price is selling revenue per box. cost is the total variable cost per box,
+# including consumed ingredients, seaweed, sauce and packaging.
+# Profit per box is price - cost: shrimp 7, tuna 8, crab 6, vegan 6.5, chicken 6.
+param:      price cost :=
+    shrimp   10   3
+    tuna     12   4
+    crab      9   3
+    vegan     9   2.5
+    chicken   9   3
+;
+
+# Rows are ingredients; columns are sushi products.
+# Example: one shrimp box uses 180 g rice, 40 g vegetables and 60 g shrimp.
+# A zero means that the product does not use that ingredient. Vegan boxes
+# use only rice and vegetables among the six limited resources listed here.
+param recipe:
+                shrimp tuna crab vegan chicken :=
+    rice           180  160  200   180     220
+    vegetables      40   30   50   100      40
+    shrimp          60    0    0     0       0
+    tuna             0   70    0     0       0
+    crab             0    0   60     0       0
+    chicken          0    0    0     0      80
+;
+
+# Ready-to-use ingredient inventories, in grams, available for the event.
+# Each entry becomes the right-hand side of one Inventory constraint.
+# For example, total cooked rice consumption must not exceed 33,800 g.
+param stock :=
+    rice        33800
+    vegetables   8300
+    shrimp       3000
+    tuna         2800
+    crab         1800
+    chicken      4800
+;

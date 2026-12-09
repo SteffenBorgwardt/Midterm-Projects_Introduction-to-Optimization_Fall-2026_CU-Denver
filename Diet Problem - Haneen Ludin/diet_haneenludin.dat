@@ -1,0 +1,41 @@
+data;
+# DATA FILE FOR DIET PROBLEM:
+#
+# Define 6 Food Variables
+set FOOD := Bread Beef Spinach Milk Apples Eggs;
+
+# Define 4 Nutrient Constraint Categories
+set NUTR := Protein Carbs Fat Sodium;
+
+# Cost per unit of food ($)
+param cost :=
+    Bread          0.40
+    Beef           3.20
+    Spinach        1.00
+    Milk           0.80
+    Apples         0.60
+    Eggs           0.40 ;
+
+# Min/Max serving limits for food items (servings)
+param: f_min f_max :=
+    Bread          0    4
+    Beef           0    5
+    Spinach        0    5
+    Milk           0    3
+    Apples         0    4
+    Eggs           0    3 ;
+
+# Min/Max Daily Nutritional Requirements (in grams)
+param: n_min  n_max :=
+    Protein   50   200
+    Carbs     130   300
+    Fat        44    78
+    Sodium      1.0   2.3 ;
+
+# Amount of nutrients per serving of food [Nutrient (g), Food]
+param amt:
+                    Bread    Beef    Spinach  Milk  Apples  Eggs :=
+    Protein           3.0    22.0      0.9     8.0    0.5    6.0
+    Carbs            13.0     0.0      1.1    12.0   25.0    0.4
+    Fat               1.0    12.0      0.1     5.0    0.3    5.0
+    Sodium            0.15    0.06     0.02    0.105  0.002  0.07 ;

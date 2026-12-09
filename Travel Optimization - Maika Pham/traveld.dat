@@ -1,0 +1,49 @@
+# Travel Trip Optimization Data
+
+# Illustrative data for the travel optimization project
+set ACTIVITIES :=
+    HallOfMosses
+    RubyBeach
+    MountStormKing
+    SolDuc
+    ChihulyGarden
+    SpaceNeedle
+    CherryBlossoms
+    SeattleArtMuseum;
+
+set DAYS := Friday Saturday Sunday;
+
+param enjoyment :=
+    HallOfMosses       8
+    RubyBeach          9
+    MountStormKing    10
+    SolDuc             9
+    ChihulyGarden      8
+    SpaceNeedle        7
+    CherryBlossoms    10
+    SeattleArtMuseum   6;
+
+param duration :=
+    HallOfMosses       3.5
+    RubyBeach          3.0
+    MountStormKing     3.5
+    SolDuc             4.0
+    ChihulyGarden      2.5
+    SpaceNeedle        2.0
+    CherryBlossoms    2.0
+    SeattleArtMuseum   2.5;
+
+param available_hours :=
+    Friday     8
+    Saturday   7
+    Sunday     8.5;
+
+param allowed: Friday Saturday Sunday :=
+    HallOfMosses      1 0 0
+    RubyBeach         1 0 0
+    MountStormKing    0 1 0
+    SolDuc            0 1 0
+    ChihulyGarden     0 0 1
+    SpaceNeedle       0 0 1
+    CherryBlossoms    0 0 1
+    SeattleArtMuseum  0 0 1;
